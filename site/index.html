@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="estilo.css?v=20261128b" />
-  <link rel="stylesheet" href="mapa-destino.css?v=20261201k" />
+  <link rel="stylesheet" href="mapa-destino.css?v=20261201m" />
 
   <style>
     /* ══ 00 · ABERTURA: o vídeo de vocês, com o logo em traço branco por cima ══ */
@@ -602,7 +602,10 @@
     .mb-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .musica-cartao { position: fixed; z-index: 60; left: 1.1rem; bottom: 4.1rem; width: min(300px, calc(100vw - 2rem)); background: #111; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px -20px rgba(14,19,10,.6); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom left; pointer-events: none; transition: opacity .2s, transform .25s var(--entrada); }
     .musica-cartao.aberto { opacity: 1; transform: none; pointer-events: auto; }
-    .musica-cartao iframe { display: block; width: 100%; height: 150px; border: 0; }
+    .musica-cartao iframe { display: block; width: 100%; height: 108px; border: 0; }
+    .musica-cartao .mc-topo { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .55rem .5rem .1rem .85rem; background: #111; color: #fff; font-family: var(--display); font-style: italic; font-size: .95rem; }
+    .musica-cartao .mc-fechar { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+    .musica-cartao .mc-fechar:hover { background: rgba(255,255,255,.18); }
     .musica-cartao .mc-dica { margin: 0; padding: .45rem .8rem .6rem; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); background: #111; }
     @media (max-width: 760px) { .musica-botao { left: auto; right: 12px; bottom: 76px; } .musica-cartao { left: auto; right: 12px; bottom: 128px; transform-origin: bottom right; } }
   </style>
@@ -1084,27 +1087,27 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="mono" id="toastTitulo"></span><span id="toastTexto"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="site-config.js?v=20261201k"></script>
-<script src="mp-supabase.js?v=20261201k"></script>
-<script src="quartos.js?v=20261201k"></script>
-<script src="cena.js?v=20261201k"></script>
-<script src="agua.js?v=20261201k" defer></script>
-<script src="jangaday.js?v=20261201k"></script>
+<script src="site-config.js?v=20261201m"></script>
+<script src="mp-supabase.js?v=20261201m"></script>
+<script src="quartos.js?v=20261201m"></script>
+<script src="cena.js?v=20261201m"></script>
+<script src="agua.js?v=20261201m" defer></script>
+<script src="jangaday.js?v=20261201m"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="vida.js?v=20261201k" defer></script>
-<script src="mare.js?v=20261201k" defer></script>
-<script src="galeria.js?v=20261201k" defer></script>
-<script src="voo.js?v=20261201k" defer></script>
+<script src="vida.js?v=20261201m" defer></script>
+<script src="mare.js?v=20261201m" defer></script>
+<script src="galeria.js?v=20261201m" defer></script>
+<script src="voo.js?v=20261201m" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="hospedagem.js?v=20261201k"></script>
-<script src="presentes.js?v=20261201k" defer></script>
-<script src="musica.js?v=20261201k" defer></script>
+<script src="hospedagem.js?v=20261201m"></script>
+<script src="presentes.js?v=20261201m" defer></script>
+<!-- música desligada por enquanto: pra voltar, descomente a linha abaixo (musica.js) --><!-- <script src="musica.js" defer></script> -->
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="mapa-destino.js?v=20261201k" defer></script>
+<script src="mapa-destino.js?v=20261201m" defer></script>
 <script>
 (() => {
   const $  = (s, c = document) => c.querySelector(s);

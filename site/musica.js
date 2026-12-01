@@ -21,7 +21,7 @@
   let carregado = false;
   const abrir = sim => {
     if (sim && !carregado) {   // só carrega o player na primeira vez que a pessoa abre
-      cartao.innerHTML = `<iframe src="${EMBED}" title="No Pé da Capela, no Suno" allow="autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="mc-dica">Dá o play e pode fechar: a música continua.</p>`;
+      cartao.innerHTML = `<div class="mc-topo"><span>Quer ouvir nossa música?</span><button type="button" class="mc-fechar" aria-label="Fechar o player">×</button></div><iframe src="${EMBED}" title="No Pé da Capela, no Suno" allow="autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
       carregado = true;
     }
     cartao.classList.toggle('aberto', sim);
@@ -30,6 +30,16 @@
     botao.querySelector('.mb-nota').textContent = sim ? '×' : '♪';
   };
   botao.addEventListener('click', e => { e.stopPropagation(); abrir(!cartao.classList.contains('aberto')); });
+  cartao.addEventListener('click', e => { if (e.target.closest('.mc-fechar')) { e.stopPropagation(); abrir(false); } });
+
+  // abre sozinho uma vez por visita, uns segundos depois da abertura do site
+  let jaAbriu = false;
+  try { jaAbriu = sessionStorage.getItem('mp-musica-aberta') === '1'; } catch (_) {}
+  if (!jaAbriu) setTimeout(() => {
+    if (cartao.classList.contains('aberto') || document.querySelector('.lightbox.aberto, .player.aberto, .pres-modal.aberto')) return;
+    abrir(true);
+    try { sessionStorage.setItem('mp-musica-aberta', '1'); } catch (_) {}
+  }, 3200);
   addEventListener('keydown', e => { if (e.key === 'Escape' && cartao.classList.contains('aberto')) abrir(false); });
   document.addEventListener('click', e => { if (cartao.classList.contains('aberto') && !cartao.contains(e.target)) abrir(false); });
 })();
