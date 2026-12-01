@@ -62,7 +62,8 @@
   /* ── 2 · cartão de embarque ───────────────────────────── */
   const cartao = document.getElementById('cartao');
   const casamento = new Date('2027-11-14T00:00:00-03:00');
-  window.MP_cartao = ({ nome, origem, voo, chegada, acompanhantes }) => {
+  window.MP_cartao = ({ nome, origem, voo, chegada, chegaPor, acompanhantes }) => {
+    const dest = chegaPor === 'REC' ? ['REC', 'Recife'] : ['MCZ', 'Maceió'];
     if (!cartao) return;
     const iata = (origem || '').slice(0, 3).toUpperCase() || '···';
     const cidade = (origem || '').split('·')[1]?.trim() || 'De onde você estiver';
@@ -76,7 +77,7 @@
           <div class="emb-rota">
             <div><b>${esc(iata)}</b><span class="mono">${esc(cidade)}</span></div>
             <svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 20 Q60 -6 118 20" fill="none" stroke="currentColor" stroke-dasharray="2 4"/><path class="emb-av" d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2h0A1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="translate(50,-1) rotate(90 12 12) scale(.8)"/></svg>
-            <div><b>MCZ</b><span class="mono">Maceió</span></div>
+            <div><b>${dest[0]}</b><span class="mono">${dest[1]}</span></div>
           </div>
           <div class="emb-grade">
             <div><span class="mono">Passageiro</span><strong>${esc(nome)}${acompanhantes > 0 ? ` <em>+${acompanhantes}</em>` : ''}</strong></div>
