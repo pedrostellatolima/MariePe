@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="estilo.css?v=20261128b" />
-  <link rel="stylesheet" href="mapa-destino.css?v=20261201m" />
+  <link rel="stylesheet" href="mapa-destino.css?v=20261201n" />
 
   <style>
     /* ══ 00 · ABERTURA: o vídeo de vocês, com o logo em traço branco por cima ══ */
@@ -530,6 +530,7 @@
     @media (max-width: 700px) { .quartos { grid-template-columns: 1fr; } .pessoas { top: 56px; padding: .8rem 1rem; } .pessoas { gap: .5rem; } .pessoas strong { font-size: 1rem; width: 100%; } .pessoas-ctl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: 100%; } .cont { display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; gap: .3rem 0; } .cont .mono { grid-column: 1 / -1; margin: 0; min-height: 2.5rem; } .cont .mono small { font-size: .52rem; white-space: normal; } .cont b { text-align: center; } .pessoas-aviso { font-size: .74rem; } .cont .mono { font-size: .62rem; } .cont button { width: 30px; height: 30px; font-size: 1rem; } .cont b { font-size: 1.25rem; } .hosp-passos { grid-template-columns: 1fr; } }
 
     /* ── 09 · presentes ── */
+    .presentes-lead { max-width: none; }
     .presentes-lead .uma-linha { white-space: nowrap; }
     @media (max-width: 900px) { .presentes-lead .uma-linha { white-space: normal; } }
     .filtros-claro { margin: 2.4rem 0 0; }
@@ -959,7 +960,7 @@
   <div class="wrap">
     <div class="capitulo mono rv">09 · Presentes</div>
     <h2 class="titulo rv d1">Presente bom <em>é vocês lá.</em></h2>
-    <div class="lead rv d2 presentes-lead" style="margin-top:1.2rem"><p>Mas, se quiserem mimar a gente, escolhe um aí embaixo. Dá pra pagar no Pix ou no cartão.</p><p class="uma-linha">Escolha um item e toque em presentear. A chave PIX é copiada na hora, é só colar no app do banco.</p></div>
+    <div class="lead rv d2 presentes-lead" style="margin-top:1.2rem"><p class="uma-linha">Mas, se quiserem mimar a gente, escolhe um aí embaixo. Dá pra pagar no Pix ou no cartão.</p><p class="uma-linha">Escolha um item e toque em presentear. A chave PIX é copiada na hora, é só colar no app do banco.</p></div>
     <div class="filtros filtros-claro mono" id="presFiltros"></div>
     <div class="presentes-grid" id="presentesGrid"></div>
   </div>
@@ -1087,27 +1088,27 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="mono" id="toastTitulo"></span><span id="toastTexto"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="site-config.js?v=20261201m"></script>
-<script src="mp-supabase.js?v=20261201m"></script>
-<script src="quartos.js?v=20261201m"></script>
-<script src="cena.js?v=20261201m"></script>
-<script src="agua.js?v=20261201m" defer></script>
-<script src="jangaday.js?v=20261201m"></script>
+<script src="site-config.js?v=20261201n"></script>
+<script src="mp-supabase.js?v=20261201n"></script>
+<script src="quartos.js?v=20261201n"></script>
+<script src="cena.js?v=20261201n"></script>
+<script src="agua.js?v=20261201n" defer></script>
+<script src="jangaday.js?v=20261201n"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="vida.js?v=20261201m" defer></script>
-<script src="mare.js?v=20261201m" defer></script>
-<script src="galeria.js?v=20261201m" defer></script>
-<script src="voo.js?v=20261201m" defer></script>
+<script src="vida.js?v=20261201n" defer></script>
+<script src="mare.js?v=20261201n" defer></script>
+<script src="galeria.js?v=20261201n" defer></script>
+<script src="voo.js?v=20261201n" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="hospedagem.js?v=20261201m"></script>
-<script src="presentes.js?v=20261201m" defer></script>
+<script src="hospedagem.js?v=20261201n"></script>
+<script src="presentes.js?v=20261201n" defer></script>
 <!-- música desligada por enquanto: pra voltar, descomente a linha abaixo (musica.js) --><!-- <script src="musica.js" defer></script> -->
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="mapa-destino.js?v=20261201m" defer></script>
+<script src="mapa-destino.js?v=20261201n" defer></script>
 <script>
 (() => {
   const $  = (s, c = document) => c.querySelector(s);
