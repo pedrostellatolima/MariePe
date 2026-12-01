@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="estilo.css?v=20261128b" />
-  <link rel="stylesheet" href="mapa-destino.css?v=20261201i" />
+  <link rel="stylesheet" href="mapa-destino.css?v=20261201k" />
 
   <style>
     /* ══ 00 · ABERTURA: o vídeo de vocês, com o logo em traço branco por cima ══ */
@@ -593,19 +593,18 @@
     .vb-fila figure { aspect-ratio: 2 / 3; }
     @media (max-width: 760px) { .vb-fila { grid-template-columns: 1fr 1fr; } }
 
-    /* ── botão da música ── */
-    .musica-botao { position: fixed; z-index: 60; left: 1.1rem; bottom: 1.1rem; display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem .6rem .75rem; border: 1px solid rgba(42,51,32,.18); border-radius: 999px; background: rgba(245,241,232,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--verde); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 24px -12px rgba(30,38,22,.4); transition: transform .2s var(--entrada), background .2s; }
-    .musica-botao[hidden] { display: none; }
-    .musica-botao:hover { transform: translateY(-2px); }
-    .musica-botao:active { transform: scale(.97); }
-    .mb-barras { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
-    .mb-barras i { width: 2px; height: 4px; background: currentColor; border-radius: 1px; }
-    .musica-botao.tocando .mb-barras i { animation: mb 1s ease-in-out infinite; }
-    .musica-botao.tocando .mb-barras i:nth-child(2) { animation-delay: -.35s; }
-    .musica-botao.tocando .mb-barras i:nth-child(3) { animation-delay: -.7s; }
-    @keyframes mb { 0%, 100% { height: 3px; } 50% { height: 12px; } }
-    @media (prefers-reduced-motion: reduce) { .musica-botao.tocando .mb-barras i { animation: none; height: 8px; } }
-    @media (max-width: 760px) { .musica-botao { left: auto; right: 12px; bottom: 76px; padding: .55rem; } .musica-botao .mb-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+    /* ── botão da música (abre o player do Suno, que continua tocando com o cartão fechado) ── */
+    .musica-botao { position: fixed; z-index: 61; left: 1.1rem; bottom: 1.1rem; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(42,51,32,.16); border-radius: 50%; background: rgba(245,241,232,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--verde); cursor: pointer; box-shadow: 0 6px 18px -8px rgba(30,38,22,.45); transition: transform .2s var(--entrada), background .2s, color .2s; }
+    .musica-botao:hover { transform: scale(1.06); }
+    .musica-botao:active { transform: scale(.94); }
+    .musica-botao[aria-expanded="true"] { background: var(--verde); color: var(--papel); }
+    .mb-nota { font-size: 1.15rem; line-height: 1; }
+    .mb-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .musica-cartao { position: fixed; z-index: 60; left: 1.1rem; bottom: 4.1rem; width: min(300px, calc(100vw - 2rem)); background: #111; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px -20px rgba(14,19,10,.6); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom left; pointer-events: none; transition: opacity .2s, transform .25s var(--entrada); }
+    .musica-cartao.aberto { opacity: 1; transform: none; pointer-events: auto; }
+    .musica-cartao iframe { display: block; width: 100%; height: 150px; border: 0; }
+    .musica-cartao .mc-dica { margin: 0; padding: .45rem .8rem .6rem; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); background: #111; }
+    @media (max-width: 760px) { .musica-botao { left: auto; right: 12px; bottom: 76px; } .musica-cartao { left: auto; right: 12px; bottom: 128px; transform-origin: bottom right; } }
   </style>
 </head>
 <body>
@@ -983,16 +982,6 @@
   </div>
 </div>
 
-<!-- ══ NOSSA MÚSICA (Suno) ════════════════════════════════════ -->
-<section class="musica" id="musica">
-  <div class="wrap">
-    <div class="capitulo mono rv">Nossa música</div>
-    <div class="musica-player rv d1">
-      <iframe src="https://suno.com/embed/e1d577bb-8bde-4942-96ae-4f7db4ffdd5a" title="Nossa música no Suno" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </div>
-</section>
-
 <!-- ══ 10 · CONFIRMAÇÃO ═══════════════════════════════════════ -->
 <section class="rsvp" id="rsvp">
   <div class="rsvp-foto"><img src="assets/fotos/g/f171.jpg" alt="Mariana e Pedro caminhando de mãos dadas na praia" loading="lazy" /></div>
@@ -1095,27 +1084,27 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="mono" id="toastTitulo"></span><span id="toastTexto"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="site-config.js?v=20261201i"></script>
-<script src="mp-supabase.js?v=20261201i"></script>
-<script src="quartos.js?v=20261201i"></script>
-<script src="cena.js?v=20261201i"></script>
-<script src="agua.js?v=20261201i" defer></script>
-<script src="jangaday.js?v=20261201i"></script>
+<script src="site-config.js?v=20261201k"></script>
+<script src="mp-supabase.js?v=20261201k"></script>
+<script src="quartos.js?v=20261201k"></script>
+<script src="cena.js?v=20261201k"></script>
+<script src="agua.js?v=20261201k" defer></script>
+<script src="jangaday.js?v=20261201k"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="vida.js?v=20261201i" defer></script>
-<script src="mare.js?v=20261201i" defer></script>
-<script src="galeria.js?v=20261201i" defer></script>
-<script src="voo.js?v=20261201i" defer></script>
+<script src="vida.js?v=20261201k" defer></script>
+<script src="mare.js?v=20261201k" defer></script>
+<script src="galeria.js?v=20261201k" defer></script>
+<script src="voo.js?v=20261201k" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="hospedagem.js?v=20261201i"></script>
-<script src="presentes.js?v=20261201i" defer></script>
-<script src="musica.js?v=20261201i" defer></script>
+<script src="hospedagem.js?v=20261201k"></script>
+<script src="presentes.js?v=20261201k" defer></script>
+<script src="musica.js?v=20261201k" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="mapa-destino.js?v=20261201i" defer></script>
+<script src="mapa-destino.js?v=20261201k" defer></script>
 <script>
 (() => {
   const $  = (s, c = document) => c.querySelector(s);

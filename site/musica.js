@@ -1,50 +1,35 @@
 /* ══════════════════════════════════════════════════════════
-   musica.js · botão da nossa música, fixo no canto da tela
-   Toca "No Pé da Capela" o tempo todo, em loop; a pessoa pausa
-   quando quiser. Navegador nenhum deixa som tocar sozinho ao abrir
-   a página, então ela começa no primeiro toque ou clique na página.
-   Arquivo: assets/audio/no-pe-da-capela.mp3 (sem ele, o botão não aparece).
+   musica.js · botão "Nossa música", fixo no canto da tela
+   Abre um cartãozinho com o player do Suno ("No Pé da Capela").
+   Fechar o cartão só esconde: o player continua carregado e a
+   música segue tocando enquanto a pessoa navega. Pra pausar,
+   abre de novo e pausa no próprio player.
+   (No plano grátis o Suno não libera o MP3; se um dia tiver o
+   arquivo, dá pra trocar por um <audio> próprio.)
    ══════════════════════════════════════════════════════════ */
 (() => {
-  const ARQUIVO = 'assets/audio/no-pe-da-capela.mp3';
-  const audio = new Audio();
-  audio.loop = true; audio.preload = 'none'; audio.volume = 0.55;
-
+  const EMBED = 'https://suno.com/embed/e1d577bb-8bde-4942-96ae-4f7db4ffdd5a';
   const botao = document.createElement('button');
-  botao.type = 'button'; botao.className = 'musica-botao mono'; botao.hidden = true;
-  botao.innerHTML = '<span class="mb-barras" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-txt">Tocar nossa música</span>';
-  document.body.appendChild(botao);
+  botao.type = 'button'; botao.className = 'musica-botao mono';
+  botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-controls', 'musicaCartao');
+  botao.title = 'Nossa música';
+  botao.innerHTML = '<span class="mb-nota" aria-hidden="true">♪</span><span class="mb-txt">Nossa música</span>';
+  const cartao = document.createElement('div');
+  cartao.className = 'musica-cartao'; cartao.id = 'musicaCartao'; cartao.setAttribute('role', 'dialog'); cartao.setAttribute('aria-label', 'Nossa música');
+  document.body.append(cartao, botao);
 
-  let pausouDePropósito = false;
-  try { pausouDePropósito = sessionStorage.getItem('mp-musica') === 'pausada'; } catch (_) {}
-
-  const atualizar = () => {
-    const tocando = !audio.paused;
-    botao.classList.toggle('tocando', tocando);
-    botao.querySelector('.mb-txt').textContent = tocando ? 'Pausar música' : 'Tocar nossa música';
-    botao.setAttribute('aria-label', tocando ? 'Pausar a música' : 'Tocar a música No Pé da Capela');
+  let carregado = false;
+  const abrir = sim => {
+    if (sim && !carregado) {   // só carrega o player na primeira vez que a pessoa abre
+      cartao.innerHTML = `<iframe src="${EMBED}" title="No Pé da Capela, no Suno" allow="autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="mc-dica">Dá o play e pode fechar: a música continua.</p>`;
+      carregado = true;
+    }
+    cartao.classList.toggle('aberto', sim);
+    botao.setAttribute('aria-expanded', String(sim));
+    botao.querySelector('.mb-txt').textContent = sim ? 'Fechar o player' : 'Nossa música';
+    botao.querySelector('.mb-nota').textContent = sim ? '×' : '♪';
   };
-  const tocar = () => { if (!audio.src) audio.src = ARQUIVO; const p = audio.play(); p && p.catch && p.catch(() => {}); };
-  audio.addEventListener('play', atualizar); audio.addEventListener('pause', atualizar);
-
-  botao.addEventListener('click', e => {
-    e.stopPropagation();
-    if (audio.paused) { pausouDePropósito = false; tocar(); }
-    else { pausouDePropósito = true; audio.pause(); }
-    try { sessionStorage.setItem('mp-musica', pausouDePropósito ? 'pausada' : 'tocando'); } catch (_) {}
-  });
-
-  // começa no primeiro toque/clique/tecla em qualquer lugar (exigência dos navegadores)
-  const primeiro = e => { if (e && botao.contains(e.target)) return;   // o clique no botão é tratado ali
-    ['pointerdown', 'keydown'].forEach(ev => removeEventListener(ev, primeiro, true)); if (!pausouDePropósito) tocar(); };
-
-  // o filme do ensaio e o player do Suno têm som próprio: a música para enquanto eles tocam
-  document.addEventListener('play', e => { if (e.target !== audio && e.target.tagName === 'VIDEO' && !e.target.muted) audio.pause(); }, true);
-
-  // só mostra o botão se o arquivo existir
-  fetch(ARQUIVO, { method: 'HEAD' }).then(r => {
-    if (!r.ok) return;
-    botao.hidden = false; atualizar();
-    ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, primeiro, true));
-  }).catch(() => {});
+  botao.addEventListener('click', e => { e.stopPropagation(); abrir(!cartao.classList.contains('aberto')); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && cartao.classList.contains('aberto')) abrir(false); });
+  document.addEventListener('click', e => { if (cartao.classList.contains('aberto') && !cartao.contains(e.target)) abrir(false); });
 })();
