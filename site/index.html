@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="estilo.css?v=20261128b" />
-  <link rel="stylesheet" href="mapa-destino.css?v=20261201d" />
+  <link rel="stylesheet" href="mapa-destino.css?v=20261201h" />
 
   <style>
     /* ══ 00 · ABERTURA: o vídeo de vocês, com o logo em traço branco por cima ══ */
@@ -170,12 +170,12 @@
     }
 
     /* ══ 03 · A VILLA: duas fotos do casal, sem passeio horizontal ══ */
-    .villa-fotos { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1rem, 2.4vw, 2rem); align-items: end; padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+    .villa-fotos { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(1rem, 2.4vw, 2rem); align-items: end; padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
     .villa-fotos figure { margin: 0; overflow: hidden; background: var(--papel-2); }
     .villa-fotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .villa-fotos .vf-a { aspect-ratio: 4 / 5; }
+    .villa-fotos .vf-a { aspect-ratio: 3 / 2; }
     .villa-fotos .vf-b { aspect-ratio: 4 / 5; margin-bottom: clamp(2rem, 6vw, 5rem); }
-    @media (max-width: 760px) { .villa-fotos { grid-template-columns: 1fr 1fr; gap: .7rem; } .villa-fotos .vf-b { margin-bottom: 2.5rem; } }
+    @media (max-width: 760px) { .villa-fotos { grid-template-columns: 1fr; gap: .7rem; } .villa-fotos .vf-b { width: 62%; justify-self: end; margin-bottom: 2.5rem; } }
     /* (estilos antigos do rolo horizontal, sem uso) */
     .lugar-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
     @media (max-width: 860px) { .lugar-intro { grid-template-columns: 1fr; gap: 1.2rem; } }
@@ -371,12 +371,12 @@
     .vira-botao:active { transform: scale(.97); }
     .vira-botao[aria-pressed="true"] { background: var(--verde); color: var(--papel); border-color: var(--verde); }
 
-    #cerimonia .cerimonia-fotos { margin-top: clamp(2.5rem, 5vw, 4rem); grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: auto; align-items: end; }
+    #cerimonia .cerimonia-fotos { margin-top: clamp(2.5rem, 5vw, 4rem); grid-template-columns: 1fr 1fr; grid-template-rows: auto; align-items: start; }
     #cerimonia .cerimonia-fotos .grande { grid-row: auto; grid-column: auto; aspect-ratio: 4 / 5; }
     #cerimonia .cerimonia-fotos .menor-1, #cerimonia .cerimonia-fotos .menor-2 { aspect-ratio: 4 / 5; }
     @media (max-width: 860px) {
       #cerimonia .cerimonia-fotos { grid-template-columns: 1fr 1fr; }
-      #cerimonia .cerimonia-fotos .grande { grid-column: 1 / -1; }
+      #cerimonia .cerimonia-fotos .grande { grid-column: auto; }
     }
   
     /* ── pesquisa dos premiados: secagem, papel rasgado, maré do dia ── */
@@ -576,6 +576,20 @@
     .contato-op b { font-family: var(--mono); font-weight: 400; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
     .contato-op span { font-family: var(--display); font-style: italic; font-size: .95rem; opacity: .8; }
     @media (max-width: 420px) { .contato-botoes { gap: .5rem; } .contato-op { padding: .8rem; } .contato-op b { font-size: .64rem; letter-spacing: .1em; } }
+
+    /* ── nossa música ── */
+    .musica { padding-block: clamp(3rem, 7vw, 5rem); }
+    .musica-player { margin-top: 1.4rem; max-width: 760px; border: 1px solid var(--linha); background: var(--card); }
+    .musica-player iframe { display: block; width: 100%; height: 240px; border: 0; }
+
+    /* ── 03 · Villa em bloco: uma horizontal em cima, quatro verticais embaixo ── */
+    .villa-bloco { display: grid; gap: clamp(.5rem, 1.2vw, 12px); padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+    .villa-bloco figure { margin: 0; overflow: hidden; background: var(--papel-2); }
+    .villa-bloco img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .vb-topo { aspect-ratio: 3 / 2; }
+    .vb-fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: inherit; }
+    .vb-fila figure { aspect-ratio: 2 / 3; }
+    @media (max-width: 760px) { .vb-fila { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
@@ -700,9 +714,14 @@
     </div>
     <div class="lead rv d2"><p>Fica na Praia do Patacho, em Porto de Pedras, no litoral norte de Alagoas, bem no meio da Rota dos Milagres.</p><p>Foi lá que o Pedro pediu a Mari em casamento. Mas o lugar conquistou a gente por muito mais que isso. A comida, a água quentinha, os corais, o ritmo tranquilo da região. Saímos de lá já com saudade.</p><p>Por isso a escolha foi fácil: a gente quer dividir tudo isso com vocês. A cerimônia, a festa e o fim de semana inteiro vão acontecer no Patacho.</p></div>
   </div>
-  <div class="wrap villa-fotos">
-    <figure class="vf-a anima"><picture><source srcset="assets/fotos/m/f171.avif" type="image/avif" /><img src="assets/fotos/m/f171.jpg" srcset="assets/fotos/m/f171.jpg 900w, assets/fotos/g/f171.jpg 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Mariana e Pedro de mãos dadas na praia" loading="lazy" /></picture></figure>
-    <figure class="vf-b anima"><picture><source srcset="assets/fotos/m/f54.avif" type="image/avif" /><img src="assets/fotos/m/f54.jpg" srcset="assets/fotos/m/f54.jpg 900w, assets/fotos/g/f54.jpg 2000w" sizes="(max-width: 760px) 100vw, 34vw" alt="Mariana e Pedro num dos quartos da Villa, em preto e branco" loading="lazy" /></picture></figure>
+  <div class="wrap villa-bloco">
+    <figure class="vb-topo anima"><img src="assets/fotos/m/f240.jpg" srcset="assets/fotos/m/f240.jpg 900w, assets/fotos/g/f240.jpg 2000w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Mariana e Pedro se olhando na areia do Patacho, com os barquinhos atrás" loading="lazy" /></figure>
+    <div class="vb-fila">
+      <figure class="anima"><img src="assets/fotos/m/f3.jpg" srcset="assets/fotos/m/f3.jpg 600w, assets/fotos/g/f3.jpg 1330w" sizes="(max-width: 760px) 50vw, 25vw" alt="Mariana e Pedro na beira da piscina da Villa" loading="lazy" /></figure>
+      <figure class="anima"><img src="assets/fotos/m/f54.jpg" srcset="assets/fotos/m/f54.jpg 900w, assets/fotos/g/f54.jpg 2000w" sizes="(max-width: 760px) 50vw, 25vw" alt="Mariana e Pedro num dos quartos da Villa, em preto e branco" loading="lazy" /></figure>
+      <figure class="anima"><img src="assets/fotos/m/f32.jpg" srcset="assets/fotos/m/f32.jpg 600w, assets/fotos/g/f32.jpg 1330w" sizes="(max-width: 760px) 50vw, 25vw" alt="Mariana e Pedro sob o pergolado da Villa" loading="lazy" /></figure>
+      <figure class="anima"><img src="assets/fotos/m/f46.jpg" srcset="assets/fotos/m/f46.jpg 600w, assets/fotos/g/f46.jpg 1330w" sizes="(max-width: 760px) 50vw, 25vw" alt="Mariana e Pedro abraçados entre as luminárias da Villa" loading="lazy" /></figure>
+    </div>
   </div>
 </section>
 
@@ -724,7 +743,6 @@
     </div>
     <div class="cerimonia-fotos">
         <figure class="grande" data-viva="assets/video/viva-capela.mp4" data-viva-pos="50% 50%"><picture><source srcset="assets/fotos/m/f121.avif" type="image/avif" /><img src="assets/fotos/m/f121.jpg" srcset="assets/fotos/m/f121.jpg 599w, assets/fotos/g/f121.jpg 1331w" sizes="(max-width: 860px) 100vw, 40vw" alt="Mariana e Pedro de costas, de mãos dadas, andando até a capela" loading="lazy" /></picture></figure>
-        <figure class="menor-1 anima"><picture><source srcset="assets/fotos/m/f115.avif" type="image/avif" /><img src="assets/fotos/m/f115.jpg" alt="Os dois de frente um para o outro, diante da capela" loading="lazy" /></picture></figure>
         <figure class="menor-2 anima"><picture><source srcset="assets/fotos/m/f146.avif" type="image/avif" /><img src="assets/fotos/m/f146.jpg" alt="Mariana e Pedro dançando em frente à capela" loading="lazy" /></picture></figure>
     </div>
   </div>
@@ -954,6 +972,16 @@
   </div>
 </div>
 
+<!-- ══ NOSSA MÚSICA (Suno) ════════════════════════════════════ -->
+<section class="musica" id="musica">
+  <div class="wrap">
+    <div class="capitulo mono rv">Nossa música</div>
+    <div class="musica-player rv d1">
+      <iframe src="https://suno.com/embed/e1d577bb-8bde-4942-96ae-4f7db4ffdd5a" title="Nossa música no Suno" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
 <!-- ══ 10 · CONFIRMAÇÃO ═══════════════════════════════════════ -->
 <section class="rsvp" id="rsvp">
   <div class="rsvp-foto"><img src="assets/fotos/g/f171.jpg" alt="Mariana e Pedro caminhando de mãos dadas na praia" loading="lazy" /></div>
@@ -1056,26 +1084,26 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="mono" id="toastTitulo"></span><span id="toastTexto"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="site-config.js?v=20261201d"></script>
-<script src="mp-supabase.js?v=20261201d"></script>
-<script src="quartos.js?v=20261201d"></script>
-<script src="cena.js?v=20261201d"></script>
-<script src="agua.js?v=20261201d" defer></script>
-<script src="jangaday.js?v=20261201d"></script>
+<script src="site-config.js?v=20261201h"></script>
+<script src="mp-supabase.js?v=20261201h"></script>
+<script src="quartos.js?v=20261201h"></script>
+<script src="cena.js?v=20261201h"></script>
+<script src="agua.js?v=20261201h" defer></script>
+<script src="jangaday.js?v=20261201h"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="vida.js?v=20261201d" defer></script>
-<script src="mare.js?v=20261201d" defer></script>
-<script src="galeria.js?v=20261201d" defer></script>
-<script src="voo.js?v=20261201d" defer></script>
+<script src="vida.js?v=20261201h" defer></script>
+<script src="mare.js?v=20261201h" defer></script>
+<script src="galeria.js?v=20261201h" defer></script>
+<script src="voo.js?v=20261201h" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="hospedagem.js?v=20261201d"></script>
-<script src="presentes.js?v=20261201d" defer></script>
+<script src="hospedagem.js?v=20261201h"></script>
+<script src="presentes.js?v=20261201h" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="mapa-destino.js?v=20261201d" defer></script>
+<script src="mapa-destino.js?v=20261201h" defer></script>
 <script>
 (() => {
   const $  = (s, c = document) => c.querySelector(s);

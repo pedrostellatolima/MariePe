@@ -65,7 +65,8 @@ window.HOSPEDAGEM = HOSPEDAGEM;
   const grade = $('#quartos');
   grade.innerHTML = H.quartos.map(q => {
     const fotos = Array.from({ length: H.fotosPorQuarto }, (_, i) =>
-      `<img src="assets/quartos/${q.id}/0${i + 1}.jpg" alt="${q.nome}, foto ${i + 1}" loading="lazy" draggable="false" />`).join('');
+      i ? `<img data-src="assets/quartos/${q.id}/0${i + 1}.jpg" alt="${q.nome}, foto ${i + 1}" draggable="false" />`
+        : `<img src="assets/quartos/${q.id}/01.jpg" alt="${q.nome}, foto 1" loading="lazy" draggable="false" />`).join('');
     const bolas = Array.from({ length: H.fotosPorQuarto }, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
     return `<article class="quarto" data-id="${q.id}">
       <div class="q-fotos">
@@ -125,6 +126,12 @@ window.HOSPEDAGEM = HOSPEDAGEM;
     trilho.addEventListener('dragstart', e => e.preventDefault());
     mostrar(false);
   });
+  // as fotos 2 a 5 de cada quarto só baixam quando o card chega perto da tela (o lazy do navegador não enxerga fotos escondidas de lado)
+  const carregar = card => card.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { carregar(e.target); io.unobserve(e.target); } }), { rootMargin: '400px 0px' });
+    grade.querySelectorAll('.quarto').forEach(c => io.observe(c));
+  } else grade.querySelectorAll('.quarto').forEach(carregar);
   const lb = document.createElement('div');
   lb.id = 'qLightbox'; lb.className = 'q-lightbox'; lb.hidden = true;
   lb.innerHTML = '<button class="fechar mono" type="button">Fechar ✕</button><img alt="" />';
