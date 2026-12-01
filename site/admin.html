@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel dos Noivos — Mariana &amp; Pedro</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:     #e0ddd5;
+      --sand-lt:  #eceae2;
+      --offwhite: #f5f1e8;
+      --agua:     #3d82aa;
+      --gold:     #a08858;
+      --gold-lt:  #b8a070;
+      --ink:      #323e24;
+      --ink-lt:   #546050;
+      --card:     #fdf9f0;
+      --ok:       #5a7a4a;
+      --alerta:   #8a6a1e;
+      --erro:     #a34f3e;
+      --serif:    'Cormorant Garamond', Georgia, serif;
+      --script:   'Allura', cursive;
+      --sans:     'Jost', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--offwhite);
+      background-image: url('01_Site_Arquivos/fundos/fundo-casamento-leve.jpg');
+      background-size: 600px auto;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── topo ── */
+    .topo {
+      background: var(--ink);
+      color: var(--offwhite);
+      padding: 1rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topo-marca { display: flex; align-items: center; gap: .9rem; }
+    .topo-marca img {
+      height: 34px; width: auto;
+      filter: brightness(0) invert(1);
+      opacity: .92;
+    }
+    .topo-titulo { font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-lt); }
+    .topo-links { display: flex; gap: 1.2rem; align-items: center; }
+    .topo a {
+      color: rgba(255,255,255,.75);
+      font-size: .64rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .topo a:hover { color: var(--gold-lt); }
+
+    /* ── layout ── */
+    .layout { display: flex; min-height: calc(100vh - 66px); }
+
+    aside {
+      width: 232px;
+      flex-shrink: 0;
+      background: rgba(253,249,240,.7);
+      border-right: 1px solid var(--sand-lt);
+      padding: 1.4rem 0;
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      width: 100%;
+      background: none;
+      border: none;
+      border-left: 3px solid transparent;
+      font-family: var(--sans);
+      font-size: .78rem;
+      font-weight: 300;
+      color: var(--ink-lt);
+      padding: .68rem 1.2rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all .2s;
+    }
+    .menu-item:hover { color: var(--ink); background: rgba(160,136,88,.05); }
+    .menu-item.active {
+      border-left-color: var(--gold);
+      color: var(--ink);
+      background: rgba(160,136,88,.08);
+    }
+    .menu-badge {
+      margin-left: auto;
+      background: var(--erro);
+      color: #fff;
+      font-size: .58rem;
+      border-radius: 20px;
+      padding: 0 .45rem;
+      line-height: 1.5;
+    }
+    .menu-sep {
+      font-size: .56rem;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 1.2rem 1.2rem .4rem;
+      opacity: .8;
+    }
+
+    main { flex: 1; padding: 2rem 1.6rem 5rem; max-width: 1060px; min-width: 0; }
+
+    /* mobile: menu vira barra horizontal */
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      aside {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: .5rem .6rem;
+        border-right: none;
+        border-bottom: 1px solid var(--sand-lt);
+        position: sticky;
+        top: 66px;
+        z-index: 40;
+        -webkit-overflow-scrolling: touch;
+      }
+      .menu-sep { display: none; }
+      .menu-item {
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        padding: .5rem .8rem;
+        font-size: .7rem;
+      }
+      .menu-item.active { border-bottom-color: var(--gold); }
+      main { padding: 1.4rem 1rem 4rem; }
+    }
+
+    /* ── login ── */
+    .login-box {
+      max-width: 380px;
+      margin: 12vh auto 0;
+      background: var(--card);
+      padding: 2.6rem 2rem;
+      text-align: center;
+      box-shadow: 0 10px 50px rgba(42,51,32,.1);
+    }
+    .login-box img { height: 60px; margin-bottom: 1.2rem; }
+    .login-titulo { font-family: var(--serif); font-style: italic; font-size: 1.5rem; margin-bottom: .4rem; }
+    .login-sub { font-size: .76rem; color: var(--ink-lt); margin-bottom: 1.6rem; }
+
+    /* ── componentes ── */
+    .form-input, .form-select, .form-textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--sand);
+      padding: .6rem 0;
+      font-family: var(--sans);
+      font-size: .88rem;
+      color: var(--ink);
+      outline: none;
+      width: 100%;
+      transition: border-color .2s;
+      border-radius: 0;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-textarea { resize: vertical; min-height: 70px; }
+    .form-label {
+      font-size: .6rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .3rem;
+    }
+    .form-group { margin-bottom: 1rem; text-align: left; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      padding: .85rem 2rem;
+      background: var(--ink);
+      color: var(--offwhite);
+      font-family: var(--sans);
+      font-size: .64rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background .3s;
+    }
+    .btn:hover { background: var(--gold); }
+    .btn.small { padding: .48rem 1rem; font-size: .56rem; letter-spacing: .16em; }
+    .btn.ghost { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+    .btn.ghost:hover { background: var(--gold); color: #fff; }
+    .btn.aprovar { background: var(--ok); }
+    .btn.aprovar:hover { background: #4c6a3e; }
+    .btn.rejeitar { background: transparent; border: 1px solid var(--erro); color: var(--erro); }
+    .btn.rejeitar:hover { background: var(--erro); color: #fff; }
+
+    .erro-msg { color: var(--erro); font-size: .74rem; margin-top: .8rem; display: none; }
+    .erro-msg.show { display: block; }
+
+    .modulo { display: none; }
+    .modulo.active { display: block; animation: fade .35s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
+
+    .mod-titulo { font-family: var(--serif); font-style: italic; font-size: 1.5rem; margin-bottom: .3rem; }
+    .mod-sub { font-size: .76rem; color: var(--ink-lt); margin-bottom: 1.6rem; }
+
+    /* dashboard cards */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: .9rem;
+      margin-bottom: 2rem;
+    }
+    .dash-card {
+      background: var(--card);
+      padding: 1.2rem 1.1rem 1rem;
+      box-shadow: 0 4px 20px rgba(42,51,32,.06);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      border-bottom: 2px solid transparent;
+    }
+    .dash-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(42,51,32,.1); border-bottom-color: var(--gold); }
+    .dash-num { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--ink); line-height: 1.1; }
+    .dash-label { font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-lt); margin-top: .2rem; }
+    .dash-hint { font-size: .62rem; color: var(--gold); margin-top: .3rem; }
+
+    /* tabelas */
+    .tabela-wrap { overflow-x: auto; background: var(--card); box-shadow: 0 4px 20px rgba(42,51,32,.06); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: .65rem .9rem; text-align: left; font-size: .8rem; border-bottom: 1px solid var(--sand-lt); vertical-align: top; }
+    th { font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 400; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-block;
+      font-size: .56rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .12rem .5rem;
+      white-space: nowrap;
+    }
+    .pill.ok      { background: rgba(90,122,74,.14);  color: var(--ok); }
+    .pill.alerta  { background: rgba(179,135,40,.12); color: var(--alerta); }
+    .pill.erro    { background: rgba(179,87,79,.12);  color: var(--erro); }
+    .pill.neutro  { background: var(--sand-lt); color: var(--ink-lt); }
+
+    .filtros { display: flex; gap: .4rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .filtro {
+      background: transparent;
+      border: none;
+      font-family: var(--sans);
+      font-size: .62rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink-lt);
+      padding: .35rem .7rem;
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+    }
+    .filtro.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    .acoes-row { display: flex; gap: .6rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+
+    /* cards módulos com formulário lateral */
+    .split { display: grid; grid-template-columns: 1fr 300px; gap: 1.4rem; align-items: start; }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+    .form-card {
+      background: var(--card);
+      padding: 1.4rem 1.4rem 1.6rem;
+      box-shadow: 0 4px 20px rgba(42,51,32,.06);
+    }
+    .form-card-titulo { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; margin-bottom: 1rem; }
+
+    /* moderação */
+    .fotos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.1rem; }
+    .foto-card { background: var(--card); box-shadow: 0 4px 20px rgba(42,51,32,.07); display: flex; flex-direction: column; }
+    .foto-card img, .foto-card video { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .foto-body { padding: .8rem .9rem 1rem; display: flex; flex-direction: column; gap: .25rem; flex: 1; }
+    .foto-nome { font-family: var(--serif); font-weight: 500; font-size: .95rem; }
+    .foto-legenda { font-size: .74rem; color: var(--ink-lt); flex: 1; }
+    .foto-data { font-size: .6rem; color: var(--ink-lt); opacity: .7; }
+    .foto-acoes { display: flex; gap: .5rem; margin-top: .6rem; }
+    .foto-acoes .btn { flex: 1; }
+
+    /* cápsula */
+    .msg-lista { display: flex; flex-direction: column; gap: .9rem; }
+    .msg-card { background: var(--card); padding: 1.3rem 1.4rem; box-shadow: 0 4px 20px rgba(42,51,32,.06); }
+    .msg-card.favorita { border-left: 3px solid var(--gold); }
+    .msg-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .4rem; }
+    .msg-nome { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; }
+    .msg-data { font-size: .6rem; color: var(--ink-lt); }
+    .msg-texto { font-size: .85rem; color: var(--ink-lt); line-height: 1.75; white-space: pre-wrap; }
+    .msg-foto { max-width: 180px; margin-top: .7rem; display: block; box-shadow: 0 4px 14px rgba(42,51,32,.12); }
+    .msg-audio { margin-top: .7rem; width: 100%; max-width: 300px; height: 34px; }
+    .btn-fav { background: none; border: none; font-size: 1.1rem; cursor: pointer; opacity: .35; transition: all .2s; flex-shrink: 0; }
+    .btn-fav.ativo { opacity: 1; }
+
+    /* switch */
+    .config-card {
+      background: var(--card);
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 4px 20px rgba(42,51,32,.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .switch { position: relative; width: 44px; height: 23px; flex-shrink: 0; cursor: pointer; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-track { position: absolute; inset: 0; background: var(--sand); border-radius: 24px; transition: background .25s; }
+    .switch-track::after {
+      content: '';
+      position: absolute; top: 3px; left: 3px;
+      width: 17px; height: 17px;
+      background: #fff; border-radius: 50%;
+      transition: transform .25s;
+      box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    }
+    .switch input:checked + .switch-track { background: var(--gold); }
+    .switch input:checked + .switch-track::after { transform: translateX(21px); }
+
+    .vazio { text-align: center; padding: 2.6rem 1rem; color: var(--ink-lt); font-size: .82rem; background: var(--card); box-shadow: 0 4px 20px rgba(42,51,32,.04); }
+
+    #toast {
+      position: fixed;
+      bottom: 1.6rem; left: 50%;
+      transform: translateX(-50%) translateY(150%);
+      background: var(--ink);
+      color: var(--offwhite);
+      padding: .85rem 1.8rem;
+      font-size: .78rem;
+      z-index: 400;
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+      text-align: center;
+      max-width: 90vw;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div id="telaLogin">
+  <div class="login-box">
+    <img src="01_Site_Arquivos/logos/Logo-Casamento-v2.png" alt="Mariana &amp; Pedro" />
+    <div class="login-titulo">Painel dos Noivos</div>
+    <p class="login-sub">Esse cantinho é só da Mari e do Pedro.</p>
+    <input class="form-input" type="email" id="emailAdmin" placeholder="E-mail dos noivos" style="text-align:center;margin-bottom:.7rem"
+           onkeydown="if(event.key==='Enter')entrar()" />
+    <input class="form-input" type="password" id="senha" placeholder="Senha secreta" style="text-align:center"
+           onkeydown="if(event.key==='Enter')entrar()" />
+    <p class="erro-msg" id="loginErro">Senha incorreta. Tenta de novo!</p>
+    <button class="btn" style="margin-top:1.4rem;width:100%" onclick="entrar()">Entrar</button>
+  </div>
+</div>
+
+<!-- ══════════ PAINEL ══════════ -->
+<div id="painel" style="display:none">
+  <div class="topo">
+    <div class="topo-marca">
+      <img src="01_Site_Arquivos/logos/Logo-Casamento-v2.png" alt="M&amp;P" />
+      <span class="topo-titulo">Painel dos Noivos</span>
+    </div>
+    <div class="topo-links">
+      <a href="index.html">Site</a>
+      <a href="momentos.html">Momentos</a>
+      <a href="#" onclick="sair(); return false">Sair</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside id="menu">
+      <button class="menu-item active" data-mod="dashboard" onclick="irPara('dashboard')">📊 Dashboard</button>
+      <div class="menu-sep">Convidados</div>
+      <button class="menu-item" data-mod="convidados" onclick="irPara('convidados')">👥 Confirmações</button>
+      <button class="menu-item" data-mod="restricoes" onclick="irPara('restricoes')">🍽️ Restrições</button>
+      <button class="menu-item" data-mod="criancas"   onclick="irPara('criancas')">👶 Crianças</button>
+      <div class="menu-sep">Logística</div>
+      <button class="menu-item" data-mod="hospedagem" onclick="irPara('hospedagem')">🏨 Hospedagem</button>
+      <button class="menu-item" data-mod="transporte" onclick="irPara('transporte')">🚐 Transporte</button>
+      <button class="menu-item" data-mod="presentes"  onclick="irPara('presentes')">🎁 Presentes</button>
+      <div class="menu-sep">Experiências</div>
+      <button class="menu-item" data-mod="moderacao"  onclick="irPara('moderacao')">📸 Fotos <span class="menu-badge" id="badgePendentes" style="display:none">0</span></button>
+      <button class="menu-item" data-mod="cofre"      onclick="irPara('cofre')">💌 Cápsula</button>
+      <button class="menu-item" data-mod="quiz"       onclick="irPara('quiz')">❓ Quiz</button>
+      <button class="menu-item" data-mod="comunicados" onclick="irPara('comunicados')">📢 Comunicados</button>
+    </aside>
+
+    <main>
+
+      <!-- ═══ DASHBOARD ═══ -->
+      <div class="modulo active" id="mod-dashboard">
+        <h2 class="mod-titulo">Visão geral</h2>
+        <p class="mod-sub">O pulso do casamento em tempo real. Toque num card para ir ao módulo.</p>
+        <div class="dash-grid" id="dashGrid"></div>
+
+        <div class="config-card" style="flex-direction:column;align-items:flex-start;gap:.4rem">
+          <div id="modoAtualTitulo" style="font-family:var(--serif);font-size:1.05rem;font-weight:500">💡 Modo atual</div>
+          <div id="modoAtualTexto" style="font-size:.76rem;color:var(--ink-lt);line-height:1.7">
+            Os dados estão salvos apenas neste navegador (localStorage). Para os convidados
+            interagirem de verdade — cada um pelo seu celular — o site precisa estar publicado
+            com um banco de dados conectado (Supabase é gratuito e já está previsto no código).
+            Peça essa integração quando forem publicar!
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ CONVIDADOS ═══ -->
+      <div class="modulo" id="mod-convidados">
+        <h2 class="mod-titulo">👥 Gestão de convidados</h2>
+        <p class="mod-sub">Todas as respostas do formulário "Você vem?" do site.</p>
+
+        <div class="acoes-row">
+          <button class="btn small ghost" onclick="exportarRSVPs()">⬇ Exportar CSV</button>
+        </div>
+        <div class="filtros">
+          <button class="filtro active" data-frsvp="todos" onclick="filtrarRSVP('todos')">Todos</button>
+          <button class="filtro" data-frsvp="sim" onclick="filtrarRSVP('sim')">Confirmados</button>
+          <button class="filtro" data-frsvp="nao" onclick="filtrarRSVP('nao')">Não vão</button>
+        </div>
+
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Convidado</th><th>Presença</th><th>Acomp.</th><th>Crianças</th><th>Hospedagem</th><th>Transporte</th><th>Data</th></tr></thead>
+            <tbody id="rsvpTbody"></tbody>
+          </table>
+        </div>
+        <div class="vazio" id="rsvpVazio" style="display:none">Nenhuma confirmação ainda. As respostas do site aparecem aqui.</div>
+      </div>
+
+      <!-- ═══ RESTRIÇÕES ═══ -->
+      <div class="modulo" id="mod-restricoes">
+        <h2 class="mod-titulo">🍽️ Restrições alimentares</h2>
+        <p class="mod-sub">Direto das confirmações. Repassem ao buffet antes do grande dia.</p>
+        <div class="acoes-row">
+          <button class="btn small ghost" onclick="exportarRestricoes()">⬇ Exportar CSV para o buffet</button>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Convidado</th><th>Restrição</th><th>Pessoas no grupo</th></tr></thead>
+            <tbody id="restricoesTbody"></tbody>
+          </table>
+        </div>
+        <div class="vazio" id="restricoesVazio" style="display:none">Nenhuma restrição informada até agora. 🎉</div>
+      </div>
+
+      <!-- ═══ CRIANÇAS ═══ -->
+      <div class="modulo" id="mod-criancas">
+        <h2 class="mod-titulo">👶 Crianças na festa</h2>
+        <p class="mod-sub">Para planejar espaço kids, cardápio infantil e recreação.</p>
+        <div class="dash-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+          <div class="dash-card" style="cursor:default">
+            <div class="dash-num" id="totalCriancas">0</div>
+            <div class="dash-label">crianças confirmadas</div>
+          </div>
+          <div class="dash-card" style="cursor:default">
+            <div class="dash-num" id="familiasComCriancas">0</div>
+            <div class="dash-label">famílias com crianças</div>
+          </div>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Família</th><th>Crianças</th><th>Contato / obs.</th></tr></thead>
+            <tbody id="criancasTbody"></tbody>
+          </table>
+        </div>
+        <div class="vazio" id="criancasVazio" style="display:none">Nenhuma criança confirmada por enquanto.</div>
+      </div>
+
+      <!-- ═══ HOSPEDAGEM ═══ -->
+      <div class="modulo" id="mod-hospedagem">
+        <h2 class="mod-titulo">🏨 Gestão da hospedagem</h2>
+        <p class="mod-sub">Interessados na Villa (vindos do RSVP) e o mapa de quartos que vocês controlam.</p>
+
+        <div class="split">
+          <div>
+            <div style="font-family:var(--serif);font-size:1.05rem;font-weight:500;margin-bottom:.8rem">Mapa de quartos da Villa</div>
+            <div class="tabela-wrap">
+              <table>
+                <thead><tr><th>Hóspede</th><th>Quarto</th><th>Check-in</th><th>Check-out</th><th>Status</th><th></th></tr></thead>
+                <tbody id="hospTbody"></tbody>
+              </table>
+            </div>
+            <div class="vazio" id="hospVazio" style="display:none">Nenhum quarto atribuído ainda. Use o formulário ao lado.</div>
+
+            <div style="font-family:var(--serif);font-size:1.05rem;font-weight:500;margin:1.6rem 0 .8rem">Interessados na Villa (via RSVP)</div>
+            <div class="tabela-wrap">
+              <table>
+                <thead><tr><th>Convidado</th><th>Grupo</th><th>Data do RSVP</th></tr></thead>
+                <tbody id="hospInteresseTbody"></tbody>
+              </table>
+            </div>
+            <div class="vazio" id="hospInteresseVazio" style="display:none">Ninguém marcou interesse na Villa ainda.</div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-titulo">+ Atribuir quarto</div>
+            <div class="form-group"><label class="form-label">Hóspede</label><input class="form-input" id="hospNome" placeholder="Nome do convidado" /></div>
+            <div class="form-group"><label class="form-label">Quarto / acomodação</label><input class="form-input" id="hospQuarto" placeholder="Ex.: Suíte 3, Bangalô 2" /></div>
+            <div class="form-group"><label class="form-label">Check-in</label><input class="form-input" id="hospCheckin" type="date" value="2027-11-12" /></div>
+            <div class="form-group"><label class="form-label">Check-out</label><input class="form-input" id="hospCheckout" type="date" value="2027-11-15" /></div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="hospStatus">
+                <option value="reservado">Reservado</option>
+                <option value="confirmado">Confirmado (pago)</option>
+                <option value="aguardando">Aguardando resposta</option>
+              </select>
+            </div>
+            <button class="btn small" style="width:100%" onclick="salvarHospedagem()">Salvar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TRANSPORTE ═══ -->
+      <div class="modulo" id="mod-transporte">
+        <h2 class="mod-titulo">🚐 Gestão do transporte</h2>
+        <p class="mod-sub">Interessados no transfer (via RSVP) e os veículos que vocês organizarem.</p>
+
+        <div class="split">
+          <div>
+            <div style="font-family:var(--serif);font-size:1.05rem;font-weight:500;margin-bottom:.8rem">Veículos / trechos</div>
+            <div class="tabela-wrap">
+              <table>
+                <thead><tr><th>Trecho</th><th>Veículo</th><th>Horário</th><th>Lugares</th><th>Obs.</th><th></th></tr></thead>
+                <tbody id="transpTbody"></tbody>
+              </table>
+            </div>
+            <div class="vazio" id="transpVazio" style="display:none">Nenhum transfer cadastrado. Use o formulário ao lado.</div>
+
+            <div style="font-family:var(--serif);font-size:1.05rem;font-weight:500;margin:1.6rem 0 .8rem">Interessados no transfer (via RSVP)</div>
+            <div class="tabela-wrap">
+              <table>
+                <thead><tr><th>Convidado</th><th>Grupo</th><th>Data do RSVP</th></tr></thead>
+                <tbody id="transpInteresseTbody"></tbody>
+              </table>
+            </div>
+            <div class="vazio" id="transpInteresseVazio" style="display:none">Ninguém marcou interesse no transfer ainda.</div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-titulo">+ Cadastrar transfer</div>
+            <div class="form-group"><label class="form-label">Trecho</label><input class="form-input" id="transpTrecho" placeholder="Ex.: Aeroporto MCZ → Villa" /></div>
+            <div class="form-group"><label class="form-label">Veículo</label><input class="form-input" id="transpVeiculo" placeholder="Ex.: Van 15 lugares" /></div>
+            <div class="form-group"><label class="form-label">Data e horário</label><input class="form-input" id="transpHorario" placeholder="Ex.: 12/11 às 14h" /></div>
+            <div class="form-group"><label class="form-label">Lugares</label><input class="form-input" id="transpLugares" type="number" min="1" placeholder="15" /></div>
+            <div class="form-group"><label class="form-label">Observações</label><input class="form-input" id="transpObs" placeholder="Motorista, contato..." /></div>
+            <button class="btn small" style="width:100%" onclick="salvarTransporte()">Salvar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PRESENTES ═══ -->
+      <div class="modulo" id="mod-presentes">
+        <h2 class="mod-titulo">🎁 Controle da lista de presentes</h2>
+        <p class="mod-sub">
+          Cada clique em "Presentear" no site gera uma intenção aqui. Quando o PIX cair na conta,
+          marquem como recebido e anotem quem enviou.
+        </p>
+
+        <div class="dash-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+          <div class="dash-card" style="cursor:default">
+            <div class="dash-num" id="presTotalRecebido">R$ 0</div>
+            <div class="dash-label">confirmado recebido</div>
+          </div>
+          <div class="dash-card" style="cursor:default">
+            <div class="dash-num" id="presTotalIntencao">R$ 0</div>
+            <div class="dash-label">em intenções</div>
+          </div>
+        </div>
+
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Presente</th><th>Valor</th><th>Status</th><th>De quem</th><th>Data</th><th></th></tr></thead>
+            <tbody id="presTbody"></tbody>
+          </table>
+        </div>
+        <div class="vazio" id="presVazio" style="display:none">Nenhuma movimentação na lista ainda.</div>
+      </div>
+
+      <!-- ═══ MODERAÇÃO ═══ -->
+      <div class="modulo" id="mod-moderacao">
+        <h2 class="mod-titulo">📸 Aprovação de fotos</h2>
+        <p class="mod-sub">Só as fotos aprovadas aparecem no mural público.</p>
+
+        <div class="filtros">
+          <button class="filtro active" data-fmod="pendente"  onclick="filtrarMod('pendente')">Pendentes</button>
+          <button class="filtro" data-fmod="aprovada"  onclick="filtrarMod('aprovada')">Aprovadas</button>
+          <button class="filtro" data-fmod="rejeitada" onclick="filtrarMod('rejeitada')">Rejeitadas</button>
+          <button class="filtro" data-fmod="todas"     onclick="filtrarMod('todas')">Todas</button>
+        </div>
+
+        <div class="fotos-grid" id="modGrid"></div>
+        <div class="vazio" id="modVazio" style="display:none">Nada por aqui. 🌴</div>
+      </div>
+
+      <!-- ═══ CÁPSULA ═══ -->
+      <div class="modulo" id="mod-cofre">
+        <h2 class="mod-titulo">💌 Cápsula do tempo</h2>
+        <p class="mod-sub">As mensagens secretas dos convidados. Marquem as favoritas com a estrela!</p>
+
+        <div class="acoes-row">
+          <button class="btn small ghost" onclick="exportarCapsula('json')">⬇ JSON</button>
+          <button class="btn small ghost" onclick="exportarCapsula('csv')">⬇ CSV</button>
+          <button class="btn small ghost" id="btnSoFav" onclick="filtroFavoritas=!filtroFavoritas;renderCofre()">★ Só favoritas</button>
+        </div>
+
+        <div class="msg-lista" id="msgLista"></div>
+        <div class="vazio" id="cofreVazio" style="display:none">O cofre ainda está vazio.<br>Depois do grande dia ele vai estar cheio de amor. 💛</div>
+      </div>
+
+      <!-- ═══ QUIZ ═══ -->
+      <div class="modulo" id="mod-quiz">
+        <h2 class="mod-titulo">❓ Gerenciamento do quiz</h2>
+        <p class="mod-sub">Resultados dos convidados e configurações.</p>
+
+        <div class="config-card">
+          <div>
+            <div style="font-size:.88rem">Exibir ranking na página pública</div>
+            <div style="font-size:.7rem;color:var(--ink-lt)">Desligue se preferirem não mostrar a pontuação dos convidados.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="chkRanking" onchange="salvarConfig()" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="config-card" style="flex-direction:column;align-items:flex-start;gap:.3rem">
+          <div style="font-size:.88rem">✏️ Editar perguntas</div>
+          <div style="font-size:.7rem;color:var(--ink-lt);line-height:1.7">
+            As perguntas ficam no array <strong>QUIZ_PERGUNTAS</strong> dentro de
+            <strong>momentos.html</strong> — com as respostas marcadas para vocês confirmarem.
+            Procurem pelos comentários "✏️ confirmar".
+          </div>
+        </div>
+
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Convidado</th><th>Pontos</th><th>Data</th></tr></thead>
+            <tbody id="quizTbody"></tbody>
+          </table>
+        </div>
+        <div class="vazio" id="quizVazio" style="display:none">Ninguém jogou o quiz ainda.</div>
+      </div>
+
+      <!-- ═══ COMUNICADOS ═══ -->
+      <div class="modulo" id="mod-comunicados">
+        <h2 class="mod-titulo">📢 Central de comunicados</h2>
+        <p class="mod-sub">
+          Avisos que aparecem no topo da página Momentos. Ex.: "O transfer sai às 15h!",
+          "Chuva prevista, tragam casaquinho".
+        </p>
+
+        <div class="split">
+          <div>
+            <div class="msg-lista" id="comunicadosLista"></div>
+            <div class="vazio" id="comunicadosVazio" style="display:none">Nenhum comunicado criado.</div>
+          </div>
+          <div class="form-card">
+            <div class="form-card-titulo">+ Novo comunicado</div>
+            <div class="form-group"><label class="form-label">Título</label><input class="form-input" id="comTitulo" placeholder="Ex.: Transfer sai às 15h!" maxlength="90" /></div>
+            <div class="form-group"><label class="form-label">Texto (opcional)</label><textarea class="form-textarea" id="comTexto" placeholder="Detalhes do aviso…" maxlength="400"></textarea></div>
+            <button class="btn small" style="width:100%" onclick="criarComunicado()">Publicar</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="site-config.js"></script>
+<script src="mp-supabase.js"></script>
+<script>
+/* ════════════════════════════════════════════════════════════
+   PAINEL DOS NOIVOS — plataforma de gestão do casamento
+   ─────────────────────────────────────────────────────────────
+   ⚠️ SEGURANÇA: a senha no front serve apenas para curiosos.
+   🔌 Com backend real: Supabase Auth + RLS nas tabelas.
+
+   Chaves localStorage (espelham as futuras tabelas):
+   mp_rsvps          → confirmações do formulário do site
+   mp_fotos          → mural (status pendente/aprovada/rejeitada)
+   mp_capsula        → mensagens da cápsula do tempo
+   mp_quiz_resultados→ jogadas do quiz
+   mp_presentes_log  → intenções e recebimentos de presentes
+   mp_hospedagem     → mapa de quartos (CRUD dos noivos)
+   mp_transporte     → transfers (CRUD dos noivos)
+   mp_comunicados    → avisos exibidos na página Momentos
+   mp_config         → configurações (ex.: mostrarRanking)
+   ════════════════════════════════════════════════════════════ */
+const SENHA_ADMIN = 'modo-local';
+const DB = window.MPDB;
+
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const fmtData = iso => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const fmtMoeda = v => 'R$ ' + Number(v).toLocaleString('pt-BR');
+
+/* ── login ── */
+async function entrar() {
+  const erro = document.getElementById('loginErro');
+  erro.classList.remove('show');
+
+  if (DB.usandoSupabase()) {
+    const email = document.getElementById('emailAdmin').value.trim();
+    const senha = document.getElementById('senha').value;
+    if (!email || !senha) {
+      erro.textContent = 'Informe e-mail e senha.';
+      erro.classList.add('show');
+      return;
+    }
+    try {
+      await DB.entrarAdmin(email, senha);
+      await mostrarPainel();
+    } catch (e) {
+      erro.textContent = 'Login não autorizado. Confira e-mail, senha e permissão de admin.';
+      erro.classList.add('show');
+    }
+    return;
+  }
+
+  if (document.getElementById('senha').value === SENHA_ADMIN) {
+    sessionStorage.setItem('mp_admin', '1');
+    await mostrarPainel();
+  } else {
+    erro.textContent = 'Senha incorreta. Tenta de novo!';
+    erro.classList.add('show');
+  }
+}
+async function sair() {
+  sessionStorage.removeItem('mp_admin');
+  if (DB.usandoSupabase()) await DB.sairAdmin();
+  location.reload();
+}
+async function mostrarPainel() {
+  document.getElementById('telaLogin').style.display = 'none';
+  document.getElementById('painel').style.display = 'block';
+  await renderTudo();
+}
+async function initAdmin() {
+  if (!DB.usandoSupabase()) {
+    document.getElementById('emailAdmin').style.display = 'none';
+    if (sessionStorage.getItem('mp_admin') === '1') await mostrarPainel();
+    return;
+  }
+  const user = await DB.usuarioAtual();
+  if (user) await mostrarPainel();
+}
+initAdmin();
+
+/* ── navegação ── */
+function irPara(mod) {
+  document.querySelectorAll('.menu-item').forEach(b => b.classList.toggle('active', b.dataset.mod === mod));
+  document.querySelectorAll('.modulo').forEach(p => p.classList.toggle('active', p.id === 'mod-' + mod));
+  window.scrollTo({ top: 0 });
+}
+
+/* ═══ DASHBOARD ═══ */
+async function renderDashboard() {
+  const [rsvps, fotos, mensagens, resultados, presentes] = await Promise.all([
+    DB.rsvps(),
+    DB.fotos(),
+    DB.mensagens(),
+    DB.resultados(),
+    DB.presentes()
+  ]);
+  const sim = rsvps.filter(r => r.presenca === 'sim');
+  const pessoas = sim.reduce((t, r) => t + 1 + (r.acompanhantes || 0) + (r.criancas || 0), 0);
+  const criancas = sim.reduce((t, r) => t + (r.criancas || 0), 0);
+  const restricoes = sim.filter(r => r.restricao).length;
+  const pendentes = fotos.filter(f => f.status === 'pendente').length;
+  const aprovadas = fotos.filter(f => f.status === 'aprovada').length;
+  const jogadas = resultados.length;
+  const recebido = presentes.filter(p => p.status === 'recebido').reduce((t, p) => t + Number(p.valor || 0), 0);
+  const villa = sim.filter(r => r.hospedagem === 'villa').length;
+  const transfer = sim.filter(r => r.transporte === 'transfer').length;
+
+  const cards = [
+    { num: sim.length,        label: 'confirmações',        hint: rsvps.length - sim.length > 0 ? (rsvps.length - sim.length) + ' não vão' : '', mod: 'convidados' },
+    { num: pessoas,           label: 'pessoas na festa',    hint: '', mod: 'convidados' },
+    { num: criancas,          label: 'crianças',            hint: '', mod: 'criancas' },
+    { num: restricoes,        label: 'restrições alim.',    hint: '', mod: 'restricoes' },
+    { num: villa,             label: 'querem a Villa',      hint: '', mod: 'hospedagem' },
+    { num: transfer,          label: 'querem transfer',     hint: '', mod: 'transporte' },
+    { num: fmtMoeda(recebido), label: 'presentes recebidos', hint: '', mod: 'presentes' },
+    { num: pendentes,         label: 'fotos pendentes',     hint: pendentes ? 'precisam de aprovação!' : '', mod: 'moderacao', destaque: pendentes > 0 },
+    { num: aprovadas,         label: 'fotos no mural',      hint: '', mod: 'moderacao' },
+    { num: mensagens.length,  label: 'mensagens no cofre',  hint: '', mod: 'cofre' },
+    { num: jogadas,           label: 'jogadas no quiz',     hint: '', mod: 'quiz' }
+  ];
+
+  document.getElementById('dashGrid').innerHTML = cards.map(c => `
+    <div class="dash-card" onclick="irPara('${c.mod}')" ${c.destaque ? 'style="border-bottom-color:var(--erro)"' : ''}>
+      <div class="dash-num">${c.num}</div>
+      <div class="dash-label">${c.label}</div>
+      ${c.hint ? `<div class="dash-hint">${c.hint}</div>` : ''}
+    </div>`).join('');
+
+  document.getElementById('modoAtualTitulo').textContent = DB.usandoSupabase()
+    ? '💡 Modo atual: Supabase conectado'
+    : '💡 Modo atual: teste local';
+  document.getElementById('modoAtualTexto').textContent = DB.usandoSupabase()
+    ? 'Os dados do site estão indo para o Supabase e podem ser acessados pelos noivos no painel.'
+    : 'Os dados estão salvos apenas neste navegador. Para publicar de verdade, preencha site-config.js com as chaves do Supabase.';
+}
+
+/* ═══ CONVIDADOS ═══ */
+let filtroRSVP = 'todos';
+function filtrarRSVP(f) {
+  filtroRSVP = f;
+  document.querySelectorAll('[data-frsvp]').forEach(b => b.classList.toggle('active', b.dataset.frsvp === f));
+  renderConvidados();
+}
+
+const rotuloHosp   = { villa: 'Villa', hotel: 'Hotel', propria: 'Própria', '': '—' };
+const rotuloTransp = { transfer: 'Transfer', proprio: 'Próprio', '': '—' };
+
+async function renderConvidados() {
+  let rsvps = (await DB.rsvps()).sort((a, b) => new Date(b.criadaEm) - new Date(a.criadaEm));
+  if (filtroRSVP !== 'todos') rsvps = rsvps.filter(r => r.presenca === filtroRSVP);
+
+  document.getElementById('rsvpVazio').style.display = rsvps.length ? 'none' : 'block';
+  document.getElementById('rsvpTbody').innerHTML = rsvps.map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.nome)}</strong>${r.restricao ? `<br><span style="font-size:.68rem;color:var(--alerta)">🍽 ${escapeHtml(r.restricao)}</span>` : ''}</td>
+      <td>${r.presenca === 'sim' ? '<span class="pill ok">Confirmado</span>' : '<span class="pill erro">Não vai</span>'}</td>
+      <td>${r.acompanhantes || 0}</td>
+      <td>${r.criancas || 0}</td>
+      <td>${rotuloHosp[r.hospedagem] ?? '—'}</td>
+      <td>${rotuloTransp[r.transporte] ?? '—'}</td>
+      <td style="white-space:nowrap">${fmtData(r.criadaEm)}</td>
+    </tr>`).join('');
+}
+
+async function exportarRSVPs() {
+  const rsvps = await DB.rsvps();
+  if (!rsvps.length) { mostrarToast('Nenhuma confirmação para exportar.'); return; }
+  const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '﻿' + [
+    ['Nome', 'Presença', 'Acompanhantes', 'Crianças', 'Restrição', 'Hospedagem', 'Transporte', 'Data'].join(','),
+    ...rsvps.map(r => [esc(r.nome), r.presenca, r.acompanhantes, r.criancas, esc(r.restricao),
+      rotuloHosp[r.hospedagem] ?? '', rotuloTransp[r.transporte] ?? '', esc(fmtData(r.criadaEm))].join(','))
+  ].join('\n');
+  baixar(csv, 'text/csv;charset=utf-8', 'convidados.csv');
+}
+
+/* ═══ RESTRIÇÕES ═══ */
+async function renderRestricoes() {
+  const lista = (await DB.rsvps()).filter(r => r.presenca === 'sim' && r.restricao);
+  document.getElementById('restricoesVazio').style.display = lista.length ? 'none' : 'block';
+  document.getElementById('restricoesTbody').innerHTML = lista.map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.nome)}</strong></td>
+      <td>${escapeHtml(r.restricao)}</td>
+      <td>${1 + (r.acompanhantes || 0) + (r.criancas || 0)}</td>
+    </tr>`).join('');
+}
+async function exportarRestricoes() {
+  const lista = (await DB.rsvps()).filter(r => r.presenca === 'sim' && r.restricao);
+  if (!lista.length) { mostrarToast('Nenhuma restrição para exportar.'); return; }
+  const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '﻿' + [
+    ['Convidado', 'Restrição', 'Pessoas no grupo'].join(','),
+    ...lista.map(r => [esc(r.nome), esc(r.restricao), 1 + (r.acompanhantes || 0) + (r.criancas || 0)].join(','))
+  ].join('\n');
+  baixar(csv, 'text/csv;charset=utf-8', 'restricoes-alimentares.csv');
+}
+
+/* ═══ CRIANÇAS ═══ */
+async function renderCriancas() {
+  const familias = (await DB.rsvps()).filter(r => r.presenca === 'sim' && (r.criancas || 0) > 0);
+  const total = familias.reduce((t, r) => t + r.criancas, 0);
+  document.getElementById('totalCriancas').textContent = total;
+  document.getElementById('familiasComCriancas').textContent = familias.length;
+  document.getElementById('criancasVazio').style.display = familias.length ? 'none' : 'block';
+  document.getElementById('criancasTbody').innerHTML = familias.map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.nome)}</strong></td>
+      <td>${r.criancas}</td>
+      <td>${r.restricao ? '🍽 ' + escapeHtml(r.restricao) : '—'}</td>
+    </tr>`).join('');
+}
+
+/* ═══ HOSPEDAGEM ═══ */
+const pillHosp = { reservado: 'alerta', confirmado: 'ok', aguardando: 'neutro' };
+
+async function renderHospedagem() {
+  const [lista, rsvps] = await Promise.all([DB.hospedagem(), DB.rsvps()]);
+  document.getElementById('hospVazio').style.display = lista.length ? 'none' : 'block';
+  document.getElementById('hospTbody').innerHTML = lista.map(h => `
+    <tr>
+      <td><strong>${escapeHtml(h.nome)}</strong></td>
+      <td>${escapeHtml(h.quarto)}</td>
+      <td>${h.checkin ? new Date(h.checkin + 'T12:00').toLocaleDateString('pt-BR') : '—'}</td>
+      <td>${h.checkout ? new Date(h.checkout + 'T12:00').toLocaleDateString('pt-BR') : '—'}</td>
+      <td><span class="pill ${pillHosp[h.status] || 'neutro'}">${h.status}</span></td>
+      <td><button class="btn small rejeitar" onclick="removerHosp('${h.id}')">✕</button></td>
+    </tr>`).join('');
+
+  const interessados = rsvps.filter(r => r.presenca === 'sim' && r.hospedagem === 'villa');
+  document.getElementById('hospInteresseVazio').style.display = interessados.length ? 'none' : 'block';
+  document.getElementById('hospInteresseTbody').innerHTML = interessados.map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.nome)}</strong></td>
+      <td>${1 + (r.acompanhantes || 0) + (r.criancas || 0)} pessoas</td>
+      <td>${fmtData(r.criadaEm)}</td>
+    </tr>`).join('');
+}
+
+async function salvarHospedagem() {
+  const nome = document.getElementById('hospNome').value.trim();
+  const quarto = document.getElementById('hospQuarto').value.trim();
+  if (!nome || !quarto) { mostrarToast('Preencha hóspede e quarto.'); return; }
+  await DB.salvarHosp({
+    id: uid(), nome, quarto,
+    checkin: document.getElementById('hospCheckin').value,
+    checkout: document.getElementById('hospCheckout').value,
+    status: document.getElementById('hospStatus').value
+  });
+  document.getElementById('hospNome').value = '';
+  document.getElementById('hospQuarto').value = '';
+  await renderHospedagem();
+  mostrarToast('🏨 Quarto atribuído!');
+}
+async function removerHosp(id) { await DB.removerHosp(id); await renderHospedagem(); }
+
+/* ═══ TRANSPORTE ═══ */
+async function renderTransporte() {
+  const [lista, rsvps] = await Promise.all([DB.transporte(), DB.rsvps()]);
+  document.getElementById('transpVazio').style.display = lista.length ? 'none' : 'block';
+  document.getElementById('transpTbody').innerHTML = lista.map(t => `
+    <tr>
+      <td><strong>${escapeHtml(t.trecho)}</strong></td>
+      <td>${escapeHtml(t.veiculo)}</td>
+      <td>${escapeHtml(t.horario)}</td>
+      <td>${t.lugares || '—'}</td>
+      <td>${escapeHtml(t.obs) || '—'}</td>
+      <td><button class="btn small rejeitar" onclick="removerTransp('${t.id}')">✕</button></td>
+    </tr>`).join('');
+
+  const interessados = rsvps.filter(r => r.presenca === 'sim' && r.transporte === 'transfer');
+  document.getElementById('transpInteresseVazio').style.display = interessados.length ? 'none' : 'block';
+  document.getElementById('transpInteresseTbody').innerHTML = interessados.map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.nome)}</strong></td>
+      <td>${1 + (r.acompanhantes || 0) + (r.criancas || 0)} pessoas</td>
+      <td>${fmtData(r.criadaEm)}</td>
+    </tr>`).join('');
+}
+
+async function salvarTransporte() {
+  const trecho = document.getElementById('transpTrecho').value.trim();
+  if (!trecho) { mostrarToast('Preencha ao menos o trecho.'); return; }
+  await DB.salvarTransp({
+    id: uid(), trecho,
+    veiculo: document.getElementById('transpVeiculo').value.trim(),
+    horario: document.getElementById('transpHorario').value.trim(),
+    lugares: parseInt(document.getElementById('transpLugares').value, 10) || null,
+    obs: document.getElementById('transpObs').value.trim()
+  });
+  ['transpTrecho','transpVeiculo','transpHorario','transpLugares','transpObs'].forEach(id => document.getElementById(id).value = '');
+  await renderTransporte();
+  mostrarToast('🚐 Transfer cadastrado!');
+}
+async function removerTransp(id) { await DB.removerTransp(id); await renderTransporte(); }
+
+/* ═══ PRESENTES ═══ */
+async function renderPresentes() {
+  const lista = (await DB.presentes()).sort((a, b) => new Date(b.criadaEm) - new Date(a.criadaEm));
+  const recebido = lista.filter(p => p.status === 'recebido').reduce((t, p) => t + Number(p.valor || 0), 0);
+  const intencao = lista.filter(p => p.status === 'intencao').reduce((t, p) => t + Number(p.valor || 0), 0);
+  document.getElementById('presTotalRecebido').textContent = fmtMoeda(recebido);
+  document.getElementById('presTotalIntencao').textContent = fmtMoeda(intencao);
+
+  document.getElementById('presVazio').style.display = lista.length ? 'none' : 'block';
+  document.getElementById('presTbody').innerHTML = lista.map(p => `
+    <tr>
+      <td><strong>${escapeHtml(p.presente)}</strong></td>
+      <td>${fmtMoeda(p.valor)}</td>
+      <td>${p.status === 'recebido' ? '<span class="pill ok">Recebido</span>' : '<span class="pill alerta">Intenção</span>'}</td>
+      <td>${p.deQuem ? escapeHtml(p.deQuem) : '—'}</td>
+      <td style="white-space:nowrap">${fmtData(p.criadaEm)}</td>
+      <td>${p.status === 'intencao'
+        ? `<button class="btn small aprovar" onclick="confirmarPresente('${p.id}')">✓ PIX caiu</button>`
+        : ''}</td>
+    </tr>`).join('');
+}
+
+async function confirmarPresente(id) {
+  const deQuem = prompt('De quem foi esse presente? (aparece só para vocês)') || '';
+  await DB.atualizarPresente(id, { status: 'recebido', deQuem });
+  await renderPresentes();
+  await renderDashboard();
+  mostrarToast('🎁 Presente confirmado!');
+}
+
+/* ═══ MODERAÇÃO ═══ */
+let filtroMod = 'pendente';
+function filtrarMod(f) {
+  filtroMod = f;
+  document.querySelectorAll('[data-fmod]').forEach(b => b.classList.toggle('active', b.dataset.fmod === f));
+  renderModeracao();
+}
+
+async function renderModeracao() {
+  const todasFotos = await DB.fotos();
+  const fotos = todasFotos
+    .filter(f => filtroMod === 'todas' || f.status === filtroMod)
+    .sort((a, b) => new Date(b.criadaEm) - new Date(a.criadaEm));
+
+  const pendentes = todasFotos.filter(f => f.status === 'pendente').length;
+  const badge = document.getElementById('badgePendentes');
+  badge.textContent = pendentes;
+  badge.style.display = pendentes ? 'inline-block' : 'none';
+
+  document.getElementById('modVazio').style.display = fotos.length ? 'none' : 'block';
+  const grid = document.getElementById('modGrid');
+  grid.innerHTML = '';
+
+  fotos.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'foto-card';
+    const media = f.tipo === 'video'
+      ? `<video src="${f.src}" muted playsinline controls preload="metadata"></video>`
+      : `<img src="${f.src}" alt="" loading="lazy" />`;
+    const acoes = f.status === 'pendente'
+      ? `<button class="btn small aprovar" onclick="moderar('${f.id}','aprovada')">✓ Aprovar</button>
+         <button class="btn small rejeitar" onclick="moderar('${f.id}','rejeitada')">✕ Rejeitar</button>`
+      : f.status === 'aprovada'
+        ? `<button class="btn small rejeitar" onclick="moderar('${f.id}','rejeitada')">Tirar do mural</button>`
+        : `<button class="btn small aprovar" onclick="moderar('${f.id}','aprovada')">Aprovar afinal</button>`;
+
+    card.innerHTML = `
+      ${media}
+      <div class="foto-body">
+        <span class="pill ${f.status === 'aprovada' ? 'ok' : f.status === 'pendente' ? 'alerta' : 'erro'}" style="align-self:flex-start">${f.status}</span>
+        <span class="foto-nome">${escapeHtml(f.nome)}</span>
+        ${f.legenda ? `<span class="foto-legenda">"${escapeHtml(f.legenda)}"</span>` : '<span class="foto-legenda"></span>'}
+        <span class="foto-data">${new Date(f.criadaEm).toLocaleString('pt-BR')}</span>
+        <div class="foto-acoes">${acoes}</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+async function moderar(id, status) {
+  await DB.atualizarFoto(id, { status });
+  await renderModeracao();
+  await renderDashboard();
+  mostrarToast(status === 'aprovada' ? '✓ Foto aprovada! Já está no mural.' : 'Foto rejeitada.');
+}
+
+/* ═══ CÁPSULA ═══ */
+let filtroFavoritas = false;
+
+async function renderCofre() {
+  let msgs = (await DB.mensagens()).sort((a, b) => new Date(b.criadaEm) - new Date(a.criadaEm));
+  if (filtroFavoritas) msgs = msgs.filter(m => m.favorita);
+
+  const btn = document.getElementById('btnSoFav');
+  btn.style.background = filtroFavoritas ? 'var(--gold)' : '';
+  btn.style.color = filtroFavoritas ? '#fff' : '';
+
+  document.getElementById('cofreVazio').style.display = msgs.length ? 'none' : 'block';
+  document.getElementById('msgLista').innerHTML = msgs.map(m => `
+    <div class="msg-card${m.favorita ? ' favorita' : ''}">
+      <div class="msg-topo">
+        <div>
+          <div class="msg-nome">${escapeHtml(m.nome)}</div>
+          <div class="msg-data">${new Date(m.criadaEm).toLocaleString('pt-BR')}</div>
+        </div>
+        <button class="btn-fav${m.favorita ? ' ativo' : ''}" onclick="toggleFavorita('${m.id}')" title="Favoritar">⭐</button>
+      </div>
+      <p class="msg-texto">${escapeHtml(m.mensagem)}</p>
+      ${m.foto ? `<img class="msg-foto" src="${m.foto}" alt="Foto anexada" />` : ''}
+      ${m.audio ? `<audio class="msg-audio" src="${m.audio}" controls></audio>` : ''}
+    </div>`).join('');
+}
+
+async function toggleFavorita(id) {
+  const m = (await DB.mensagens()).find(x => x.id === id);
+  if (m) await DB.atualizarMensagem(id, { favorita: !m.favorita });
+  await renderCofre();
+}
+
+async function exportarCapsula(formato) {
+  const msgs = await DB.mensagens();
+  if (!msgs.length) { mostrarToast('O cofre ainda está vazio.'); return; }
+
+  if (formato === 'json') {
+    baixar(JSON.stringify(msgs.map(m => ({
+      nome: m.nome, mensagem: m.mensagem, favorita: m.favorita,
+      temFoto: !!m.foto, temAudio: !!m.audio, criadaEm: m.criadaEm
+    })), null, 2), 'application/json', 'capsula-do-tempo.json');
+  } else {
+    const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const csv = '﻿' + [
+      ['Nome', 'Mensagem', 'Favorita', 'Tem foto', 'Tem áudio', 'Data'].join(','),
+      ...msgs.map(m => [esc(m.nome), esc(m.mensagem), m.favorita ? 'Sim' : 'Não',
+        m.foto ? 'Sim' : 'Não', m.audio ? 'Sim' : 'Não',
+        esc(new Date(m.criadaEm).toLocaleString('pt-BR'))].join(','))
+    ].join('\n');
+    baixar(csv, 'text/csv;charset=utf-8', 'capsula-do-tempo.csv');
+  }
+  mostrarToast('⬇ Exportado com sucesso!');
+}
+
+/* ═══ QUIZ ═══ */
+async function renderQuizAdmin() {
+  const resultados = (await DB.resultados())
+    .sort((a, b) => b.pontos - a.pontos || new Date(a.criadaEm) - new Date(b.criadaEm));
+
+  document.getElementById('chkRanking').checked = (await DB.config()).mostrarRanking;
+  document.getElementById('quizVazio').style.display = resultados.length ? 'none' : 'block';
+  document.getElementById('quizTbody').innerHTML = resultados.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${escapeHtml(r.nome)}</td>
+      <td>${r.pontos}/${r.total}</td>
+      <td>${new Date(r.criadaEm).toLocaleString('pt-BR')}</td>
+    </tr>`).join('');
+}
+
+async function salvarConfig() {
+  const cfg = await DB.config();
+  cfg.mostrarRanking = document.getElementById('chkRanking').checked;
+  await DB.salvarConfigObj(cfg);
+  mostrarToast(cfg.mostrarRanking ? 'Ranking visível na página pública.' : 'Ranking escondido.');
+}
+
+/* ═══ COMUNICADOS ═══ */
+async function renderComunicados() {
+  const lista = (await DB.comunicados()).sort((a, b) => new Date(b.criadaEm) - new Date(a.criadaEm));
+  document.getElementById('comunicadosVazio').style.display = lista.length ? 'none' : 'block';
+  document.getElementById('comunicadosLista').innerHTML = lista.map(c => `
+    <div class="msg-card${c.ativo ? ' favorita' : ''}">
+      <div class="msg-topo">
+        <div>
+          <div class="msg-nome">${escapeHtml(c.titulo)}</div>
+          <div class="msg-data">${new Date(c.criadaEm).toLocaleString('pt-BR')} · ${c.ativo ? '<span class="pill ok">No ar</span>' : '<span class="pill neutro">Pausado</span>'}</div>
+        </div>
+        <div style="display:flex;gap:.4rem;flex-shrink:0">
+          <button class="btn small ghost" onclick="toggleComunicado('${c.id}')">${c.ativo ? 'Pausar' : 'Publicar'}</button>
+          <button class="btn small rejeitar" onclick="excluirComunicado('${c.id}')">✕</button>
+        </div>
+      </div>
+      ${c.texto ? `<p class="msg-texto">${escapeHtml(c.texto)}</p>` : ''}
+    </div>`).join('');
+}
+
+async function criarComunicado() {
+  const titulo = document.getElementById('comTitulo').value.trim();
+  if (!titulo) { mostrarToast('Escreva pelo menos o título.'); return; }
+  await DB.salvarComunicado({
+    id: uid(), titulo,
+    texto: document.getElementById('comTexto').value.trim(),
+    ativo: true,
+    criadaEm: new Date().toISOString()
+  });
+  document.getElementById('comTitulo').value = '';
+  document.getElementById('comTexto').value = '';
+  await renderComunicados();
+  mostrarToast('📢 Comunicado no ar!');
+}
+async function toggleComunicado(id) {
+  const c = (await DB.comunicados()).find(x => x.id === id);
+  if (c) await DB.atualizarComunicado(id, { ativo: !c.ativo });
+  await renderComunicados();
+}
+async function excluirComunicado(id) { await DB.removerComunicado(id); await renderComunicados(); }
+
+/* ═══ UTILS ═══ */
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c =>
+    ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function baixar(conteudo, tipo, nomeArq) {
+  const blob = new Blob([conteudo], { type: tipo });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nomeArq;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+let toastTimer = null;
+function mostrarToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+async function renderTudo() {
+  await Promise.all([
+    renderDashboard(),
+    renderConvidados(),
+    renderRestricoes(),
+    renderCriancas(),
+    renderHospedagem(),
+    renderTransporte(),
+    renderPresentes(),
+    renderModeracao(),
+    renderCofre(),
+    renderQuizAdmin(),
+    renderComunicados()
+  ]);
+}
+
+/* atualização ao vivo se algo mudar em outra aba */
+window.addEventListener('storage', e => {
+  if (e.key && e.key.startsWith('mp_')) renderTudo();
+});
+DB.onChange(() => renderTudo());
+</script>
+</body>
+</html>

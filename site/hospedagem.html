@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hospedagem na Villa · Mariana &amp; Pedro</title>
+  <meta name="description" content="Quartos da Villa Canziani & Donato para os convidados do casamento de Mariana e Pedro, de 12 a 15 de novembro de 2027." />
+  <meta name="theme-color" content="#b7c8d4" />
+  <meta property="og:title" content="Fica com a gente na Villa · Mariana & Pedro" />
+  <meta property="og:description" content="12 a 15 de novembro de 2027 · veja os quartos que ainda estão livres." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mariepe.com.br/hospedagem.html" />
+  <meta property="og:image" content="https://mariepe.com.br/assets/og/og-mariana-pedro.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilo.css?v=20261128b" />
+  <style>
+    .topo-mar { position: relative; height: min(78svh, 680px); }
+    .topo-mar .barco-wrap { left: 54%; width: clamp(220px, 30vw, 420px); }
+    .topo-txt { position: absolute; z-index: 3; left: 0; right: 0; top: clamp(6rem, 16vh, 9rem); padding: 0 var(--gutter); color: var(--verde); max-width: 1320px; margin: 0 auto; }
+    .topo-txt h1 { font-family: var(--script); font-weight: 400; font-size: clamp(3.6rem, 9vw, 7.6rem); line-height: .9; margin: .5rem 0 1rem; }
+    .topo-txt .lead { color: var(--verde); max-width: 30rem; }
+    .resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linha); border: 1px solid var(--linha); }
+    .resumo div { background: var(--card); padding: 1.2rem 1.3rem; }
+    .resumo .mono { color: var(--gold); display: block; }
+    .resumo strong { font-family: var(--display); font-weight: 400; font-size: 1.4rem; color: var(--verde); }
+    .fotos-villa { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-top: 3rem; }
+    .fotos-villa img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; }
+    .fotos-villa img:first-child { aspect-ratio: auto; }
+    @media (max-width: 760px) {
+      .resumo { grid-template-columns: 1fr; }
+      .fotos-villa { grid-template-columns: 1fr 1fr; }
+      .fotos-villa img:first-child { grid-column: 1 / -1; aspect-ratio: 3/2; }
+      .topo-mar .barco-wrap { left: 30%; width: 58vw; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav-logo" aria-label="Site do casamento"><img src="01_Site_Arquivos/logos/Logo-Casamento-v2.png" alt="Mariana & Pedro" /></a>
+  <a href="index.html" class="mono" style="text-decoration:none">Ver o site completo →</a>
+</header>
+
+<section class="topo-mar">
+  <div class="cena-mar"></div>
+  <div class="topo-txt">
+    <span class="mono">Hospedagem oficial · 12 a 15 de novembro de 2027</span>
+    <h1>Fica com a gente</h1>
+    <div class="lead"><p>No fim de semana do casamento a Villa Canziani &amp; Donato é só nossa. Você recebeu este link porque a gente adoraria ter você hospedado lá.</p></div>
+  </div>
+</section>
+
+<main class="wrap" style="padding-top:clamp(3rem,6vw,4.5rem)">
+  <div class="resumo rv">
+    <div><span class="mono">Check-in</span><strong>Sex, 12 nov</strong></div>
+    <div><span class="mono">Check-out</span><strong>Seg, 15 nov · feriado</strong></div>
+    <div><span class="mono">Estadia</span><strong>3 diárias com café</strong></div>
+  </div>
+
+  <div style="margin-top:clamp(3rem,6vw,4.5rem)">
+    <div class="capitulo mono rv">Os quartos</div>
+    <h2 class="titulo rv d1">São 14. <em>Um é nosso.</em></h2>
+    <div class="lead rv d2" style="margin-top:1.2rem">
+      <p>Os outros 13 estão aqui embaixo, atualizados conforme as reservas fecham. A reserva e o pagamento são direto com a Villa.</p>
+      <p>Você tem prioridade até a data do quadro ao lado. Depois disso a gente libera os quartos que sobrarem para outros convidados, então não deixa pra última hora.</p>
+    </div>
+  </div>
+
+  <div id="estoque" class="rv" aria-live="polite"></div>
+
+  <div class="fotos-villa rv">
+    <img src="assets/fotos/g/f1.jpg" alt="Piscina da Villa entre os casarões" loading="lazy" />
+    <img src="assets/fotos/m/f61.jpg" alt="Um dos quartos da Villa" loading="lazy" />
+    <img src="assets/fotos/m/f115.jpg" alt="Mariana e Pedro diante da capela" loading="lazy" />
+  </div>
+
+  <div style="margin-top:clamp(3rem,6vw,4.5rem);display:flex;gap:.7rem;flex-wrap:wrap" class="rv">
+    <a class="btn" href="index.html#programa">Ver a programação do fim de semana</a>
+    <a class="btn vazado" href="index.html#rsvp">Confirmar presença</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-wrap" style="padding-bottom:3rem">
+    <div class="footer-nomes">Mariana &amp; Pedro</div>
+    <div class="footer-linha mono">
+      <span>Villa Canziani &amp; Donato · Patacho, Porto de Pedras, AL</span>
+      <span><a href="index.html">Site do casamento</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="quartos.js"></script>
+<script src="cena.js"></script>
+<script>
+  MP_renderEstoque(document.getElementById('estoque'));
+  MP_observar([...document.querySelectorAll('#estoque.rv')]);
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solida', scrollY > 80), { passive: true });
+</script>
+</body>
+</html>
